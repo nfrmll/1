@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0F0D" media="(prefers-color-scheme: dark)" />
+  <title>WBOZON_Opt — Оптовый каталог</title>
+  <meta name="description" content="Оптовый Telegram Mini App магазина WBOZON_Opt: реальные фото и цены, калькулятор маржи WB/Ozon и быстрый заказ." />
+  <meta property="og:title" content="WBOZON_Opt — Оптовый каталог" />
+  <meta property="og:description" content="Реальные товары, цены и фото из канала @WBOZON_Opt. ТК Южные Ворота, линия 20, павильон 02." />
+  <meta property="og:image" content="./images/avatar.jpg" />
+  <link rel="icon" type="image/jpeg" href="./images/avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function(){
+      try {
+        var tg = window.Telegram && window.Telegram.WebApp;
+        var dark = tg && tg.colorScheme ? tg.colorScheme === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', Boolean(dark));
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      } catch(e){}
+    })();
+  </script>
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE5;
+      --glass: rgba(246,244,239,0.88);
+      --border: rgba(20,27,23,0.09);
+      --border-strong: rgba(20,27,23,0.16);
+      --text: #141B17;
+      --muted: #5B635E;
+      --subtle: #78807B;
+      --forest: #123B2D;
+      --forest-ink: #F7F5F0;
+      --gold: #9E7E43;
+      --orb1: rgba(18,59,45,0.09);
+      --orb2: rgba(168,137,80,0.12);
+      --orb3: rgba(214,206,190,0.45);
+      --shadow: 0 12px 30px -18px rgba(18,30,24,0.18);
+    }
+    html.dark {
+      --bg: #0B0F0D;
+      --surface: #131A17;
+      --surface-alt: #1A231F;
+      --glass: rgba(11,15,13,0.86);
+      --border: rgba(242,239,233,0.09);
+      --border-strong: rgba(242,239,233,0.16);
+      --text: #F2EFE9;
+      --muted: #A9B1AC;
+      --subtle: #7D8781;
+      --forest: #24684F;
+      --forest-ink: #F6F4EF;
+      --gold: #CBB07A;
+      --orb1: rgba(36,104,79,0.22);
+      --orb2: rgba(203,176,122,0.12);
+      --orb3: rgba(22,36,30,0.45);
+      --shadow: 0 16px 36px -18px rgba(0,0,0,0.7);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { background: var(--bg); color: var(--text); font-family: 'Manrope', system-ui, -apple-system, sans-serif; min-height: 100dvh; overflow-x: clip; }
+    button, input, textarea { font-family: inherit; color: inherit; touch-action: manipulation; }
+    button { cursor: pointer; background: none; border: none; }
+    img { display: block; max-width: 100%; }
+    .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+    .no-scroll { overflow: hidden; }
+
+    /* Animated GPU Silk Background */
+    .silk-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
+    .orb { position: absolute; border-radius: 50%; will-change: transform; }
+    .orb1 { width: 70vw; max-width: 680px; height: 70vw; max-height: 680px; top: -18%; left: -18%; background: radial-gradient(circle, var(--orb1), transparent 68%); animation: drift1 18s ease-in-out infinite; }
+    .orb2 { width: 76vw; max-width: 740px; height: 76vw; max-height: 740px; top: 18%; right: -20%; background: radial-gradient(circle, var(--orb2), transparent 68%); animation: drift2 22s ease-in-out infinite; }
+    .orb3 { width: 70vw; max-width: 660px; height: 70vw; max-height: 660px; bottom: -22%; left: 14%; background: radial-gradient(circle, var(--orb3), transparent 70%); animation: drift3 26s ease-in-out infinite; }
+    @keyframes drift1 { 0%,100%{transform:translate3d(-5%,-4%,0)} 50%{transform:translate3d(8%,6%,0) scale(1.06)} }
+    @keyframes drift2 { 0%,100%{transform:translate3d(5%,6%,0)} 50%{transform:translate3d(-7%,-5%,0) scale(0.95)} }
+    @keyframes drift3 { 0%,100%{transform:translate3d(0,-5%,0)} 50%{transform:translate3d(-4%,8%,0) scale(1.05)} }
+    @keyframes fadeUp { from{opacity:0;transform:translate3d(0,12px,0)} to{opacity:1;transform:translate3d(0,0,0)} }
+    @keyframes sheetUp { from{transform:translate3d(0,100%,0)} to{transform:translate3d(0,0,0)} }
+    @keyframes draw { from{stroke-dashoffset:180;opacity:0.2} to{stroke-dashoffset:0;opacity:1} }
+
+    /* Splash */
+    #splash { position: fixed; inset: 0; z-index: 90; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; transition: opacity .35s ease; }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    #splash svg path.d { stroke-dasharray: 180; animation: draw .9s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 30; background: var(--glass); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top, 0px); }
+    .header-in { max-width: 1200px; margin: 0 auto; height: 54px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; white-space: nowrap; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-strong); }
+    .brand span { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 700; letter-spacing: .02em; }
+    .desk-nav { display: none; gap: 26px; font-size: 14px; font-weight: 500; }
+    .desk-nav button { color: var(--muted); transition: color .15s; white-space: nowrap; }
+    .desk-nav button.active { color: var(--forest); font-weight: 700; }
+    html.dark .desk-nav button.active { color: var(--gold); }
+    .head-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-outline { height: 36px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--border-strong); font-size: 12px; font-weight: 600; color: var(--forest); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none; }
+    html.dark .btn-outline { color: var(--gold); }
+    .btn-forest { height: 36px; padding: 0 14px; border-radius: 11px; background: var(--forest); color: var(--forest-ink); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .desk-cart { display: none; }
+
+    /* Main */
+    main { max-width: 1200px; margin: 0 auto; padding: 16px 16px calc(88px + env(safe-area-inset-bottom, 0px)); }
+    @media (min-width: 768px) {
+      .desk-nav, .desk-cart { display: inline-flex; }
+      main { padding: 20px 24px 48px; }
+      .bottom-nav { display: none !important; }
+    }
+
+    /* Stories */
+    .stories { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; margin: 0 -16px 18px; padding-left: 16px; padding-right: 16px; }
+    .stories::-webkit-scrollbar { display: none; }
+    .story-item { flex: 0 0 74px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .story-ring { padding: 2.5px; border-radius: 21px; background: linear-gradient(135deg, var(--forest), var(--gold)); }
+    .story-ring.seen { background: var(--border-strong); }
+    .story-ring img { width: 66px; height: 66px; border-radius: 18px; object-fit: cover; border: 2px solid var(--bg); }
+    .story-item span { font-size: 11px; color: var(--muted); width: 100%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Hero */
+    .hero { position: relative; border-radius: 24px; overflow: hidden; background: #122019; aspect-ratio: 16/10; max-height: 410px; width: 100%; margin-bottom: 20px; cursor: pointer; box-shadow: 0 18px 40px -20px rgba(12,24,18,0.45); }
+    @media (min-width: 640px) { .hero { aspect-ratio: 21/9; } }
+    .hero img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .hero:hover img { transform: scale(1.03); }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.34) 55%, rgba(0,0,0,0.08) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 22px 24px; }
+    @media (min-width: 640px) { .hero-scrim { padding: 34px; } }
+    .hero-eyebrow { font-size: 11px; color: #E2CE9F; font-weight: 500; letter-spacing: .04em; }
+    .hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; color: #F7F5F0; font-size: clamp(26px, 5vw, 46px); line-height: 1.05; margin-top: 6px; max-width: 640px; }
+    .hero p { color: rgba(255,255,255,0.82); font-size: 13px; margin-top: 6px; max-width: 520px; }
+    .hero-cta { margin-top: 14px; display: inline-flex; width: fit-content; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 12px; background: #F6F4EF; color: #123B2D; font-size: 13px; font-weight: 700; }
+
+    /* Toolbar */
+    .toolbar { display: flex; gap: 10px; margin-bottom: 12px; }
+    .search-wrap { position: relative; flex: 1; }
+    .search-wrap input { width: 100%; height: 44px; padding: 0 14px 0 38px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; outline: none; }
+    .search-wrap input:focus { border-color: var(--forest); }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--subtle); font-size: 15px; pointer-events: none; }
+    .sort-btn { height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0 -16px 18px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn { height: 36px; padding: 0 15px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; transition: all .15s; }
+    .cat-btn.active { background: var(--forest); color: var(--forest-ink); border-color: transparent; }
+
+    /* Grid & Cards */
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .sec-head h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 700; }
+    .sec-head span { font-size: 12px; color: var(--subtle); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+
+    .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); cursor: pointer; transition: transform .2s ease; animation: fadeUp .38s ease both; content-visibility: auto; contain-intrinsic-size: 320px 420px; }
+    .card:hover { transform: translateY(-2px); }
+    .card:active { transform: scale(0.985); }
+    .card-img { position: relative; aspect-ratio: 4/5; background: var(--surface-alt); overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .card:hover .card-img img { transform: scale(1.04); }
+    .card-actions { position: absolute; top: 6px; right: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .icon-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.82); color: #141B17; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); font-size: 15px; }
+    html.dark .icon-btn { background: rgba(11,15,13,0.72); color: #F2EFE9; }
+    .icon-btn.on { background: var(--forest); color: #fff; }
+    .icon-btn.fav-on { color: var(--gold); }
+    .card-tags { position: absolute; bottom: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; pointer-events: none; }
+    .chip-dark { background: rgba(0,0,0,0.64); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; backdrop-filter: blur(6px); }
+    .chip-light { background: rgba(255,255,255,0.88); color: #141B17; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; }
+    html.dark .chip-light { background: rgba(11,15,13,0.84); color: #F2EFE9; }
+    .card-body { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+    .card-meta { font-size: 11px; color: var(--subtle); display: flex; gap: 5px; align-items: center; }
+    .card-title { font-size: 13.5px; font-weight: 600; line-height: 1.3; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-margin { font-size: 11px; color: var(--forest); font-weight: 600; margin-top: 5px; }
+    html.dark .card-margin { color: #8FC2AC; }
+    .card-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+    .price { font-size: 17px; font-weight: 700; line-height: 1.1; }
+    .price-sub { font-size: 11px; color: var(--subtle); margin-top: 2px; }
+    .add-btn { width: 42px; height: 42px; border-radius: 12px; background: var(--forest); color: var(--forest-ink); font-size: 20px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .add-btn.ok { background: var(--gold); color: #fff; }
+
+    /* Footer */
+    footer { margin-top: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 640px) { footer { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .mgrs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mgr-btn { height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg); font-size: 12px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
+
+    /* Bottom Nav */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: var(--glass); backdrop-filter: blur(14px); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .bottom-nav-in { display: grid; grid-template-columns: repeat(4, 1fr); height: 60px; max-width: 520px; margin: 0 auto; }
+    .bnav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--subtle); position: relative; }
+    .bnav-btn.active { color: var(--forest); font-weight: 700; }
+    html.dark .bnav-btn.active { color: var(--gold); }
+    .bnav-btn.active::before { content:''; position:absolute; top:0; width:36px; height:2px; border-radius:2px; background:currentColor; }
+    .badge { position: absolute; top: 5px; right: calc(50% - 20px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: var(--forest); color: var(--forest-ink); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    html.dark .badge { background: var(--gold); color: #0B0F0D; }
+
+    /* Modal / Sheet */
+    .overlay { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.62); backdrop-filter: blur(2px); display: flex; align-items: flex-end; justify-content: center; }
+    @media (min-width: 768px) { .overlay { align-items: center; padding: 24px; } }
+    .sheet { width: 100%; max-width: 920px; max-height: 92dvh; background: var(--bg); border-radius: 26px 26px 0 0; display: flex; flex-direction: column; overflow: hidden; animation: sheetUp .3s cubic-bezier(0.16,1,0.3,1); }
+    @media (min-width: 768px) { .sheet { border-radius: 26px; } }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .sheet-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .pdp-grid { display: grid; }
+    @media (min-width: 768px) { .pdp-grid { grid-template-columns: 1fr 1fr; } }
+    .gallery-main { position: relative; aspect-ratio: 4/5; background: var(--surface-alt); overflow: hidden; }
+    @media (min-width: 768px) { .gallery-main { aspect-ratio: 1/1; } }
+    .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+    .gal-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.84); color: #141B17; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+    .gal-l { left: 10px; } .gal-r { right: 10px; }
+    .thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 10px; background: var(--surface-alt); }
+    .thumbs img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; opacity: 0.65; cursor: pointer; flex-shrink: 0; }
+    .thumbs img.active { border-color: var(--forest); opacity: 1; }
+    html.dark .thumbs img.active { border-color: var(--gold); }
+    .pdp-info { padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+    .pdp-info h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; line-height: 1.08; }
+    .tiers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 480px) { .tiers { grid-template-columns: repeat(4, 1fr); } }
+    .tier { border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 8px 10px; text-align: left; }
+    .tier.active { background: var(--forest); color: var(--forest-ink); border-color: transparent; }
+    .box-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .seg { display: inline-flex; background: var(--surface-alt); border-radius: 9px; padding: 2px; }
+    .seg button { padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .seg button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    .stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--surface-alt); border-radius: 10px; padding: 2px; }
+    .stepper button { width: 34px; height: 34px; border-radius: 8px; font-size: 18px; }
+    .stepper span { width: 28px; text-align: center; font-weight: 700; font-size: 13px; }
+    input[type=range] { width: 100%; accent-color: var(--forest); margin-top: 6px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .sheet-foot { border-top: 1px solid var(--border); background: var(--glass); backdrop-filter: blur(10px); padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+    .cta-lg { height: 48px; min-width: 170px; padding: 0 22px; border-radius: 14px; background: var(--forest); color: var(--forest-ink); font-size: 14px; font-weight: 700; }
+
+    /* Cart / Form */
+    .cart-layout { display: grid; gap: 20px; }
+    @media (min-width: 900px) { .cart-layout { grid-template-columns: 7fr 5fr; align-items: start; } }
+    .cart-row { display: flex; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+    .cart-row img { width: 72px; height: 92px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .field { width: 100%; height: 46px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg); padding: 0 12px; font-size: 14px; outline: none; }
+    textarea.field { height: auto; padding: 12px; resize: none; }
+    .field:focus { border-color: var(--forest); }
+    .del-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .del-btn { padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); text-align: left; }
+    .del-btn.active { background: var(--forest); color: var(--forest-ink); border-color: transparent; }
+
+    /* Floating compare & toast */
+    .compare-fab { position: fixed; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); right: 16px; z-index: 35; height: 44px; padding: 0 16px; border-radius: 99px; background: var(--forest); color: var(--forest-ink); font-size: 12px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+    html.dark .compare-fab { background: var(--gold); color: #0B0F0D; }
+    @media (min-width: 768px) { .compare-fab { bottom: 24px; } }
+    #toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 80; background: rgba(20,27,23,0.92); color: #F7F5F0; padding: 8px 16px; border-radius: 99px; font-size: 12px; font-weight: 600; pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+    html.dark #toast { background: rgba(242,239,233,0.94); color: #0B0F0D; }
+    #toast.show { opacity: 1; }
+    .empty { text-align: center; padding: 56px 16px; }
+    .empty h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; margin-bottom: 8px; }
+    .empty p { font-size: 14px; color: var(--muted); max-width: 360px; margin: 0 auto 20px; }
+    table.cmp { width: 100%; border-collapse: collapse; min-width: 440px; font-size: 12px; }
+    table.cmp th, table.cmp td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  </style>
+</head>
+<body>
+  <div class="silk-bg" aria-hidden="true">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div id="splash" role="button" aria-label="Открыть WBOZON_Opt">
+    <svg width="72" height="72" viewBox="0 0 48 48" fill="none" style="color:var(--forest)">
+      <path class="d" d="M24 4L40 9.5V22.5C40 32.8 33.1 40.3 24 44C14.9 40.3 8 32.8 8 22.5V9.5L24 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M24 7.8L36.5 12.1V22.2C36.5 30.6 31 36.8 24 39.9C17 36.8 11.5 30.6 11.5 22.2V12.1L24 7.8Z" stroke="var(--gold)" stroke-width="0.9"/>
+      <line x1="16" y1="31" x2="31.5" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <rect x="13.5" y="29.5" width="7" height="2.8" rx="1.2" transform="rotate(42 13.5 29.5)" fill="var(--gold)"/>
+      <circle cx="29.5" cy="29.5" r="2.7" fill="var(--gold)"/>
+    </svg>
+    <div style="text-align:center">
+      <div class="font-display" style="font-size:32px;font-weight:700">WBOZON_Opt</div>
+      <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:2px">Оптовый каталог</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-in">
+      <button class="brand" id="btnHome" type="button">
+        <img id="headerAvatar" src="./images/avatar.jpg" alt="WBOZON_Opt" />
+        <span id="headerTitle">WBOZON_Opt</span>
+      </button>
+      <nav class="desk-nav" id="deskNav">
+        <button data-tab="catalog" class="active" type="button">Каталог</button>
+        <button data-tab="favorites" type="button">Избранное</button>
+        <button data-tab="orders" type="button">Заказы</button>
+      </nav>
+      <div class="head-actions">
+        <a class="btn-outline" href="https://t.me/WBOZON_Opt" target="_blank" rel="noopener">@WBOZON_Opt</a>
+        <button class="btn-forest desk-cart" id="deskCartBtn" type="button">Корзина (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <button class="compare-fab hidden" id="compareFab" type="button">Сравнить (0)</button>
+  <div id="toast" role="status"></div>
+
+  <nav class="bottom-nav" aria-label="Навигация">
+    <div class="bottom-nav-in" id="bottomNav">
+      <button class="bnav-btn active" data-tab="catalog" type="button"><span>Каталог</span></button>
+      <button class="bnav-btn" data-tab="favorites" type="button"><span>Избранное</span></button>
+      <button class="bnav-btn" data-tab="cart" type="button"><span>Корзина</span></button>
+      <button class="bnav-btn" data-tab="orders" type="button"><span>Заказы</span></button>
+    </div>
+  </nav>
+
+  <div id="modalRoot"></div>
+
+  <script id="CATALOG_DATA" type="application/json">{"channel":{"username":"WBOZON_Opt","url":"https://t.me/WBOZON_Opt","title":"WBOZON_Opt","avatarUrl":"./images/avatar.jpg","subscribers":"2.82K subscribers","description":"Южные Ворота\nЛиния.20-павильон 02.\nМы работаем оптом и в розницу\nВсе цены зависят от количества и курса $ уточняйте !\nУ НАС ЛУЧШИЕ ЦЕНЫ !\nОтправляем по всей РФ 🇷🇺\n+7 (925) 057-74-43 Имам @imam_Akimbekov\n+7(999) 960-22-54 Давид @ffttvt","address":"МКАД, 19-й км, ТК Южные Ворота, Линия 20, павильон 02","managers":[{"phone":"+7 (925) 057-74-43","name":"Имам","username":"imam_Akimbekov"},{"phone":"+7(999) 960-22-54","name":"Давид","username":"ffttvt"}],"mode":"public_feed","lastSyncedAt":"2026-12-19T15:28:33.065Z","totalPostsSynced":22},"products":[{"id":"tg-9097","sku":"WBZ-9097","title":"Массажёр для рук","subtitle":"Доставка: по всей России.","category":"health","categoryLabel":"Массаж и спорт","price":850,"suggestedRetailPrice":2100,"marketplaceCommissionPct":22,"logisticsCost":145,"boxQty":20,"moq":1,"stock":200,"sizes":["1 шт","Коробка (20 шт)"],"images":["./images/post_9097_1.jpg"],"description":"🔆 Массажёр для рук оптом — доставка по всей России\n📦 В коробке: 20 шт.\n💰 Цена: 850\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#9097"},{"label":"Категория","value":"Массаж и спорт"},{"label":"Фасовка","value":"20 шт в коробке"},{"label":"Просмотры","value":"215"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":850},{"minQty":5,"label":"5–19 шт","price":800},{"minQty":20,"label":"20–49 шт","price":760},{"minQty":50,"label":"50+ шт","price":710}],"tag":"Коробка 20 шт","views":"215","isHit":true,"isNew":true,"sourcePostId":9097,"sourceUrl":"https://t.me/WBOZON_Opt/9097","updatedAt":"2026-12-16T13:24:18+00:00"},{"id":"tg-8959","sku":"WBZ-8959","title":"Умный очки Ray Ban","subtitle":"Доставка: по всей России.","category":"electronics","categoryLabel":"Электроника","price":3550,"suggestedRetailPrice":8700,"marketplaceCommissionPct":20,"logisticsCost":220,"boxQty":50,"moq":1,"stock":500,"sizes":["1 шт","Коробка (50 шт)"],"images":["./images/post_8959_1.jpg"],"description":"🔆 Умный очки Ray Ban оптом — доставка по всей России\n📦 В коробке: 50 шт.\n💰 Цена: 3550₽. От 150шт.\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#8959"},{"label":"Категория","value":"Электроника"},{"label":"Фасовка","value":"50 шт в коробке"},{"label":"Просмотры","value":"398"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":3550},{"minQty":5,"label":"5–19 шт","price":3340},{"minQty":20,"label":"20–49 шт","price":3160},{"minQty":50,"label":"50+ шт","price":2980}],"tag":"Коробка 50 шт","views":"398","isHit":false,"isNew":true,"sourcePostId":8959,"sourceUrl":"https://t.me/WBOZON_Opt/8959","updatedAt":"2026-12-07T05:03:54+00:00"},{"id":"tg-8865","sku":"WBZ-8865","title":"Обогреватель","subtitle":"Доставка: по всей России.","category":"climate","categoryLabel":"Климат и дом","price":599,"suggestedRetailPrice":1500,"marketplaceCommissionPct":22,"logisticsCost":145,"moq":1,"stock":50,"sizes":["1 шт"],"images":["./images/post_8865_1.jpg"],"description":"🔅 Обогреватель оптом — доставка по всей России\n📦 В коробке: Узнать!\n💰 Цена: 599₽\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#8865"},{"label":"Категория","value":"Климат и дом"},{"label":"Просмотры","value":"279"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":599},{"minQty":5,"label":"5–19 шт","price":560},{"minQty":20,"label":"20–49 шт","price":530},{"minQty":50,"label":"50+ шт","price":500}],"views":"279","isHit":true,"isNew":true,"sourcePostId":8865,"sourceUrl":"https://t.me/WBOZON_Opt/8865","updatedAt":"2026-11-24T06:15:07+00:00"},{"id":"tg-8841","sku":"WBZ-8841","title":"Вафельница","subtitle":"Доставка: по всей России.","category":"kitchen","categoryLabel":"Кухня","price":350,"suggestedRetailPrice":900,"marketplaceCommissionPct":22,"logisticsCost":145,"boxQty":40,"moq":1,"stock":400,"sizes":["1 шт","Коробка (40 шт)"],"images":["./images/post_8841_1.jpg"],"description":"🔆 Вафельница оптом — доставка по всей России\n📦 В коробке: 40 шт.\n💰 Цена: 350₽\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#8841"},{"label":"Категория","value":"Кухня"},{"label":"Фасовка","value":"40 шт в коробке"},{"label":"Просмотры","value":"277"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":350},{"minQty":5,"label":"5–19 шт","price":330},{"minQty":20,"label":"20–49 шт","price":310},{"minQty":50,"label":"50+ шт","price":290}],"tag":"Коробка 40 шт","views":"277","isHit":true,"isNew":true,"sourcePostId":8841,"sourceUrl":"https://t.me/WBOZON_Opt/8841","updatedAt":"2026-11-24T05:43:48+00:00"},{"id":"tg-8794","sku":"WBZ-8794","title":"Боксерский тренажёр","subtitle":"Доставка: по всей России.","category":"health","categoryLabel":"Массаж и спорт","price":990,"suggestedRetailPrice":2400,"marketplaceCommissionPct":22,"logisticsCost":145,"boxQty":10,"moq":1,"stock":100,"sizes":["1 шт","Коробка (10 шт)"],"images":["./images/post_8794_1.jpg"],"description":"🔆 Боксерский тренажёр оптом — доставка по всей России\n📦 В коробке: 10 шт.\n💰 Цена: 990₽\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#8794"},{"label":"Категория","value":"Массаж и спорт"},{"label":"Фасовка","value":"10 шт в коробке"},{"label":"Просмотры","value":"162"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":990},{"minQty":5,"label":"5–19 шт","price":930},{"minQty":20,"label":"20–49 шт","price":880},{"minQty":50,"label":"50+ шт","price":830}],"tag":"Коробка 10 шт","views":"162","isHit":true,"isNew":true,"sourcePostId":8794,"sourceUrl":"https://t.me/WBOZON_Opt/8794","updatedAt":"2026-11-20T13:19:47+00:00"},{"id":"tg-8792","sku":"WBZ-8792","title":"Мультирезка 3 в 1","subtitle":"Доставка: по всей России.","category":"kitchen","categoryLabel":"Кухня","price":800,"suggestedRetailPrice":2000,"marketplaceCommissionPct":22,"logisticsCost":145,"moq":1,"stock":50,"sizes":["1 шт"],"images":["./images/post_8792_1.jpg","./images/post_8792_2.jpg"],"description":"Мультирезка 3 в 1 — компактная овощерезка для быстрой нарезки и шинковки овощей, фруктов, сыра и орехов. В комплекте 3 насадки, острые лезвия из нержавеющей стали, удобная конструкция и простая очистка. Отличный помощник для приготовления салатов и домашних блюд.\nЦена 800₽\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#8792"},{"label":"Категория","value":"Кухня"},{"label":"Просмотры","value":"169"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":800},{"minQty":5,"label":"5–19 шт","price":750},{"minQty":20,"label":"20–49 шт","price":710},{"minQty":50,"label":"50+ шт","price":670}],"tag":"2 фото","views":"169","isHit":true,"isNew":true,"sourcePostId":8792,"sourceUrl":"https://t.me/WBOZON_Opt/8792","updatedAt":"2026-11-20T13:19:30+00:00"},{"id":"tg-8555","sku":"WBZ-8555","title":"M50 SERIES — WiFi 6 / 4G роутер + Power Bank","subtitle":"Бери интернет с собой куда угодно! Компактный портативный роутер с поддержкой новейшего ст","category":"electronics","categoryLabel":"Электроника","price":1500,"suggestedRetailPrice":3700,"marketplaceCommissionPct":20,"logisticsCost":220,"boxQty":40,"moq":1,"stock":400,"sizes":["1 шт","Коробка (40 шт)"],"images":["./images/post_8555_1.jpg"],"description":"🔆 M50 SERIES — WiFi 6 4G роутер + Power Bank 10000 мАч в одном устройстве оптом — доставка по всей России\n✅Бери интернет с собой куда угодно! Компактный портативный роутер с поддержкой новейшего стандарта WiFi 6 обеспечивает стабильное и быстрое соединение до 11 устройств одновременно — идеально для семьи, друзей или команды в поездке.\n✅ 4G + WiFi 6 — высокая скорость и надёжный сигнал\n✅ До 11 подключений — раздавай интернет всей компании\n✅ Встроенный power bank 10000 мАч — заряжай телефон в дороге\n✅ 24–48 часов автономной работы при обычном использовании — без розетки день, а то и два\n✅ Компактный размер — легко помещается в карман или сумку\nНезаменим в путешествиях, командировках, кемпинге и на всех случаях, где нужен стабильный интернет без привязки к проводам и розеткам. Одно устройство — интернет и зарядка всегда под рукой!\n📦 В коробке: 40шт.\n💰 Цена: 1500₽\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#8555"},{"label":"Категория","value":"Электроника"},{"label":"Фасовка","value":"40 шт в коробке"},{"label":"Просмотры","value":"255"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":1500},{"minQty":5,"label":"5–19 шт","price":1410},{"minQty":20,"label":"20–49 шт","price":1340},{"minQty":50,"label":"50+ шт","price":1260}],"tag":"Коробка 40 шт","views":"255","isHit":true,"isNew":false,"sourcePostId":8555,"sourceUrl":"https://t.me/WBOZON_Opt/8555","updatedAt":"2026-11-05T11:17:25+00:00"},{"id":"tg-8443","sku":"WBZ-8443","title":"Массажёр для ног","subtitle":"Доставка: по всей России.","category":"health","categoryLabel":"Массаж и спорт","price":2400,"suggestedRetailPrice":5900,"marketplaceCommissionPct":22,"logisticsCost":145,"boxQty":2,"moq":1,"stock":20,"sizes":["1 шт","Коробка (2 шт)"],"images":["./images/post_8443_1.jpg"],"description":"🔆 Массажёр для ног оптом — доставка по всей России\n📦 В коробке: 2шт.\n💰 Цена: 2400₽\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#8443"},{"label":"Категория","value":"Массаж и спорт"},{"label":"Фасовка","value":"2 шт в коробке"},{"label":"Просмотры","value":"194"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":2400},{"minQty":5,"label":"5–19 шт","price":2260},{"minQty":20,"label":"20–49 шт","price":2140},{"minQty":50,"label":"50+ шт","price":2020}],"tag":"Коробка 2 шт","views":"194","isHit":false,"isNew":false,"sourcePostId":8443,"sourceUrl":"https://t.me/WBOZON_Opt/8443","updatedAt":"2026-10-29T09:06:44+00:00"},{"id":"tg-8387","sku":"WBZ-8387","title":"Насос компрессор","subtitle":"Доставка: по всей России.","category":"tools","categoryLabel":"Инструмент и авто","price":1350,"suggestedRetailPrice":3300,"marketplaceCommissionPct":22,"logisticsCost":220,"boxQty":6,"moq":1,"stock":60,"sizes":["1 шт","Коробка (6 шт)"],"images":["./images/post_8387_1.jpg"],"description":"🔆 Насос компрессор оптом — доставка по всей России\n📦 В коробке: 6 шт.\n💰 Цена: 1350₽\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#8387"},{"label":"Категория","value":"Инструмент и авто"},{"label":"Фасовка","value":"6 шт в коробке"},{"label":"Просмотры","value":"264"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":1350},{"minQty":5,"label":"5–19 шт","price":1270},{"minQty":20,"label":"20–49 шт","price":1200},{"minQty":50,"label":"50+ шт","price":1130}],"tag":"Коробка 6 шт","views":"264","isHit":true,"isNew":false,"sourcePostId":8387,"sourceUrl":"https://t.me/WBOZON_Opt/8387","updatedAt":"2026-10-26T04:28:06+00:00"},{"id":"tg-8382","sku":"WBZ-8382","title":"Лазерный фотоэпилятор IPL с ЖК-дисплеем","subtitle":"лазерный эпилятор с ЖК-","category":"health","categoryLabel":"Массаж и спорт","price":1499,"suggestedRetailPrice":3700,"marketplaceCommissionPct":22,"logisticsCost":145,"boxQty":30,"moq":1,"stock":300,"sizes":["1 шт","Коробка (30 шт)"],"images":["./images/post_8382_1.jpg","./images/post_8382_2.jpg","./images/post_8382_3.jpg","./images/post_8382_4.jpg","./images/post_8382_5.jpg"],"description":"⤵️сново в Наличии\n🔝Профессиональный постоянный\n🆗лазерный эпилятор с ЖК-\nдисплеем, IPL-машина для удаления волос, фотоэпилятор, безболезненный 900000 Флэш для женщин\nЦена 1499\nЦена опт 💣\n📣В коробке 30шт\n🎨Цвет белый\n🎨Цвет изумруд","specs":[{"label":"Пост в канале","value":"#8382"},{"label":"Категория","value":"Массаж и спорт"},{"label":"Фасовка","value":"30 шт в коробке"},{"label":"Просмотры","value":"253"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":1499},{"minQty":5,"label":"5–19 шт","price":1410},{"minQty":20,"label":"20–49 шт","price":1330},{"minQty":50,"label":"50+ шт","price":1260}],"tag":"Коробка 30 шт","views":"253","isHit":true,"isNew":false,"sourcePostId":8382,"sourceUrl":"https://t.me/WBOZON_Opt/8382","updatedAt":"2026-10-26T04:25:39+00:00"},{"id":"tg-8380","sku":"WBZ-8380","title":"Пылесос","subtitle":"Доставка: по всей России.","category":"tools","categoryLabel":"Инструмент и авто","price":500,"suggestedRetailPrice":1200,"marketplaceCommissionPct":22,"logisticsCost":220,"boxQty":20,"moq":1,"stock":200,"sizes":["1 шт","Коробка (20 шт)"],"images":["./images/post_8380_1.jpg"],"description":"🔆 Пылесос  — доставка по всей России\n📦 В коробке: 20 шт.\n💰 Цена: 500₽\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#8380"},{"label":"Категория","value":"Инструмент и авто"},{"label":"Фасовка","value":"20 шт в коробке"},{"label":"Просмотры","value":"232"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":500},{"minQty":5,"label":"5–19 шт","price":470},{"minQty":20,"label":"20–49 шт","price":450},{"minQty":50,"label":"50+ шт","price":420}],"tag":"Коробка 20 шт","views":"232","isHit":true,"isNew":false,"sourcePostId":8380,"sourceUrl":"https://t.me/WBOZON_Opt/8380","updatedAt":"2026-10-24T15:36:31+00:00"},{"id":"tg-8183","sku":"WBZ-8183","title":"Боксёрская груша","subtitle":"Доставка: по всей России.","category":"health","categoryLabel":"Массаж и спорт","price":550,"suggestedRetailPrice":1300,"marketplaceCommissionPct":22,"logisticsCost":145,"boxQty":24,"moq":1,"stock":240,"sizes":["1 шт","Коробка (24 шт)"],"images":["./images/post_8183_1.jpg","./images/post_8183_2.jpg"],"description":"🔆 Боксёрская груша оптом — доставка по всей России\n📦 В коробке: 24шт.\n💰 Цена: 550₽\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#8183"},{"label":"Категория","value":"Массаж и спорт"},{"label":"Фасовка","value":"24 шт в коробке"},{"label":"Просмотры","value":"192"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":550},{"minQty":5,"label":"5–19 шт","price":520},{"minQty":20,"label":"20–49 шт","price":490},{"minQty":50,"label":"50+ шт","price":460}],"tag":"Коробка 24 шт","views":"192","isHit":true,"isNew":false,"sourcePostId":8183,"sourceUrl":"https://t.me/WBOZON_Opt/8183","updatedAt":"2026-10-10T10:55:19+00:00"},{"id":"tg-8019","sku":"WBZ-8019","title":"Проектор А10 мини","subtitle":"Доставка: по всей России.","category":"electronics","categoryLabel":"Электроника","price":3000,"suggestedRetailPrice":7400,"marketplaceCommissionPct":20,"logisticsCost":220,"boxQty":20,"moq":1,"stock":200,"sizes":["1 шт","Коробка (20 шт)"],"images":["./images/post_8019_1.jpg"],"description":"🔅 Проектор А10 мини оптом — доставка по всей России\n📦 В коробке: 20шт.\n💰 Цена оптом: 3000₽\n💰 Цена розница: 3200₽\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#8019"},{"label":"Категория","value":"Электроника"},{"label":"Фасовка","value":"20 шт в коробке"},{"label":"Просмотры","value":"143"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":3000},{"minQty":5,"label":"5–19 шт","price":2820},{"minQty":20,"label":"20–49 шт","price":2670},{"minQty":50,"label":"50+ шт","price":2520}],"tag":"Коробка 20 шт","views":"143","isHit":false,"isNew":false,"sourcePostId":8019,"sourceUrl":"https://t.me/WBOZON_Opt/8019","updatedAt":"2026-09-26T08:02:42+00:00"},{"id":"tg-8018","sku":"WBZ-8018","title":"Проектор А10","subtitle":"Доставка: по всей России.","category":"electronics","categoryLabel":"Электроника","price":3600,"suggestedRetailPrice":8800,"marketplaceCommissionPct":20,"logisticsCost":220,"boxQty":12,"moq":1,"stock":120,"sizes":["1 шт","Коробка (12 шт)"],"images":["./images/post_8018_1.jpg"],"description":"🔅 Проектор А10 оптом — доставка по всей России\n📦 В коробке: 12шт.\n💰 Цена розница: 3600₽\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#8018"},{"label":"Категория","value":"Электроника"},{"label":"Фасовка","value":"12 шт в коробке"},{"label":"Просмотры","value":"146"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":3600},{"minQty":5,"label":"5–19 шт","price":3380},{"minQty":20,"label":"20–49 шт","price":3200},{"minQty":50,"label":"50+ шт","price":3020}],"tag":"Коробка 12 шт","views":"146","isHit":false,"isNew":false,"sourcePostId":8018,"sourceUrl":"https://t.me/WBOZON_Opt/8018","updatedAt":"2026-09-26T08:02:14+00:00"},{"id":"tg-7935","sku":"WBZ-7935","title":"Камера видеонаблюдения премиум (Wi-Fi)","subtitle":"Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустры","category":"electronics","categoryLabel":"Электроника","price":1080,"suggestedRetailPrice":2600,"marketplaceCommissionPct":20,"logisticsCost":220,"boxQty":48,"moq":1,"stock":480,"sizes":["1 шт","Коробка (48 шт)"],"images":["./images/post_7935_1.jpg"],"description":"🔆 Камера видеонаблюдения американской качество (Wi-Fi) — доставка по всей России\n⚠️Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустрый приложение, полностью на русском, подключение займёт меньше 1 минут).\n✅️Тех. ХАРАКТЕРИСТИКИ:\n🔶️ 4 МП\n🔶️ Водонепроницаемость IP66\n🔶️ H.265 + поддержка карты памяти до 256 ГБ\n🔶️ Голосовая сигнализация\n🔶️ Двусторонняя аудиосвязь\n🔶️ Обнаружение человека\n🔶️ Бесплатное приложение, быстрое подключение и простая установка\n🔶️ Push-уведомления\n🔶️ Возможность предоставить доступ нескольким пользователям\n🔶️ Полноцветное ночное видение\n🔶️ Просмотр видео в режиме реального времени\n🔶️ Локальная или облачная запись и воспроизведение видео\n📦 В коробке: 48шт.\n💰 Цена: 1080₽\n💳 Есть розница\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#7935"},{"label":"Категория","value":"Электроника"},{"label":"Фасовка","value":"48 шт в коробке"},{"label":"Просмотры","value":"206"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":1080},{"minQty":5,"label":"5–19 шт","price":1020},{"minQty":20,"label":"20–49 шт","price":960},{"minQty":50,"label":"50+ шт","price":910}],"tag":"Коробка 48 шт","views":"206","isHit":true,"isNew":false,"sourcePostId":7935,"sourceUrl":"https://t.me/WBOZON_Opt/7935","updatedAt":"2026-09-21T07:03:04+00:00"},{"id":"tg-7934","sku":"WBZ-7934","title":"Камера видеонаблюдения премиум (5G/Wi-Fi)","subtitle":"Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустры","category":"electronics","categoryLabel":"Электроника","price":2600,"suggestedRetailPrice":6400,"marketplaceCommissionPct":20,"logisticsCost":220,"boxQty":27,"moq":1,"stock":270,"sizes":["1 шт","Коробка (27 шт)"],"images":["./images/post_7934_1.jpg"],"description":"🔆 Камера видеонаблюдения американской качество (5G/Wi-Fi) — доставка по всей России\n⚠️Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустрый приложение, полностью на русском, подключение займёт меньше 1 минут).\n✅️Тех. ХАРАКТЕРИСТИКИ:\n🔶️ 15 МП (5+5+5 МП)\n🔶️ 3 объектива\n🔶️ Водонепроницаемость IP66\n🔶️ H.265 + поддержка карты памяти до 256 ГБ\n🔶️ Голосовая сигнализация\n🔶️ Двусторонняя аудиосвязь\n🔶️ Обнаружение человека\n🔶️ Бесплатное приложение, быстрое подключение и простая установка\n🔶️ Push-уведомления\n🔶️ Возможность предоставить доступ нескольким пользователям\n🔶️ Полноцветное ночное видение\n🔶️ Просмотр видео в режиме реального времени\n🔶️ Локальная или облачная запись и воспроизведение видео\n📦 В коробке: 27шт.\n💰 Цена: 2600₽\n💳 Есть розница\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#7934"},{"label":"Категория","value":"Электроника"},{"label":"Фасовка","value":"27 шт в коробке"},{"label":"Просмотры","value":"178"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":2600},{"minQty":5,"label":"5–19 шт","price":2440},{"minQty":20,"label":"20–49 шт","price":2310},{"minQty":50,"label":"50+ шт","price":2180}],"tag":"Коробка 27 шт","views":"178","isHit":false,"isNew":false,"sourcePostId":7934,"sourceUrl":"https://t.me/WBOZON_Opt/7934","updatedAt":"2026-09-21T07:03:04+00:00"},{"id":"tg-7933","sku":"WBZ-7933","title":"Камера видеонаблюдения премиум (4G)","subtitle":"Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустры","category":"electronics","categoryLabel":"Электроника","price":2850,"suggestedRetailPrice":7000,"marketplaceCommissionPct":20,"logisticsCost":220,"boxQty":12,"moq":1,"stock":120,"sizes":["1 шт","Коробка (12 шт)"],"images":["./images/post_7933_1.jpg"],"description":"🔆 Камера видеонаблюдения американской качество (4G) — доставка по всей России\n⚠️Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустрый приложение, полностью на русском, подключение займёт меньше 1 минут).\n✅️Тех. ХАРАКТЕРИСТИКИ:\n🔶️ 6 МП (3+3 МП)\n🔶️ 2 объектива\n🔶️ Солнечная панель мощностью 7 Вт\n🔶️ Встроенный аккумулятор ёмкостью 7200 мА·ч\n🔶️ Водонепроницаемость IP66\n🔶️ H.265 + поддержка карты памяти до 256 ГБ\n🔶️ Голосовая сигнализация\n🔶️ Двусторонняя аудиосвязь\n🔶️ Обнаружение человека\n🔶️ Бесплатное приложение, быстрое подключение и простая установка\n🔶️ Push-уведомления\n🔶️ Возможность предоставить доступ нескольким пользователям\n🔶️ Полноцветное ночное видение\n🔶️ Просмотр видео в режиме реального времени\n🔶️ Локальная или облачная запись и воспроизведение видео\n📦 В коробке: 12шт.\n💰 Цена: 2850₽\n💳 Есть розница\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#7933"},{"label":"Категория","value":"Электроника"},{"label":"Фасовка","value":"12 шт в коробке"},{"label":"Просмотры","value":"157"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":2850},{"minQty":5,"label":"5–19 шт","price":2680},{"minQty":20,"label":"20–49 шт","price":2540},{"minQty":50,"label":"50+ шт","price":2390}],"tag":"Коробка 12 шт","views":"157","isHit":false,"isNew":false,"sourcePostId":7933,"sourceUrl":"https://t.me/WBOZON_Opt/7933","updatedAt":"2026-09-21T07:03:04+00:00"},{"id":"tg-7932","sku":"WBZ-7932","title":"Камера видеонаблюдения премиум (4G)","subtitle":"Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустры","category":"electronics","categoryLabel":"Электроника","price":3480,"suggestedRetailPrice":8500,"marketplaceCommissionPct":20,"logisticsCost":220,"boxQty":12,"moq":1,"stock":120,"sizes":["1 шт","Коробка (12 шт)"],"images":["./images/post_7932_1.jpg"],"description":"🔆 Камера видеонаблюдения американской качество (4G) — доставка по всей России\n⚠️Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустрый приложение, полностью на русском, подключение займёт меньше 1 минут).\n✅️Тех. ХАРАКТЕРИСТИКИ:\n🔶️ 15 МП (5+5+5 МП)\n🔶️ 3 объектива\n🔶️ Солнечная панель мощностью 8 Вт\n🔶️ Встроенный аккумулятор ёмкостью 9000 мА·ч\n🔶️ Водонепроницаемость IP66\n🔶️ H.265 + поддержка карты памяти до 256 ГБ\n🔶️ Голосовая сигнализация\n🔶️ Двусторонняя аудиосвязь\n🔶️ Обнаружение человека\n🔶️ Бесплатное приложение, быстрое подключение и простая установка\n🔶️ Push-уведомления\n🔶️ Возможность предоставить доступ нескольким пользователям\n🔶️ Полноцветное ночное видение\n🔶️ Просмотр видео в режиме реального времени\n🔶️ Локальная или облачная запись и воспроизведение видео\n📦 В коробке: 12шт.\n💰 Цена: 3480₽\n💳 Есть розница\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#7932"},{"label":"Категория","value":"Электроника"},{"label":"Фасовка","value":"12 шт в коробке"},{"label":"Просмотры","value":"159"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":3480},{"minQty":5,"label":"5–19 шт","price":3270},{"minQty":20,"label":"20–49 шт","price":3100},{"minQty":50,"label":"50+ шт","price":2920}],"tag":"Коробка 12 шт","views":"159","isHit":false,"isNew":false,"sourcePostId":7932,"sourceUrl":"https://t.me/WBOZON_Opt/7932","updatedAt":"2026-09-21T07:03:04+00:00"},{"id":"tg-7931","sku":"WBZ-7931","title":"Камера видеонаблюдения премиум (4G)","subtitle":"Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустры","category":"electronics","categoryLabel":"Электроника","price":2050,"suggestedRetailPrice":5000,"marketplaceCommissionPct":20,"logisticsCost":220,"boxQty":12,"moq":1,"stock":120,"sizes":["1 шт","Коробка (12 шт)"],"images":["./images/post_7931_1.jpg"],"description":"🔆 Камера видеонаблюдения американской качество (4G) — доставка по всей России\n⚠️Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустрый приложение, полностью на русском, подключение займёт меньше 1 минут).\n✅️Тех. ХАРАКТЕРИСТИКИ:\n🔶️ 4 МП (2+2 МП)\n🔶️ 2 объектива\n🔶️ Водонепроницаемость IP66\n🔶️ H.265 + поддержка карты памяти до 256 ГБ\n🔶️ Голосовая сигнализация\n🔶️ Двусторонняя аудиосвязь\n🔶️ Обнаружение человека\n🔶️ Бесплатное приложение, быстрое подключение и простая установка\n🔶️ Push-уведомления\n🔶️ Возможность предоставить доступ нескольким пользователям\n🔶️ Полноцветное ночное видение\n🔶️ Просмотр видео в режиме реального времени\n🔶️ Локальная или облачная запись и воспроизведение видео\n📦 В коробке: 12шт.\n💰 Цена: 2050₽\n💳 Есть розница\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#7931"},{"label":"Категория","value":"Электроника"},{"label":"Фасовка","value":"12 шт в коробке"},{"label":"Просмотры","value":"153"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":2050},{"minQty":5,"label":"5–19 шт","price":1930},{"minQty":20,"label":"20–49 шт","price":1820},{"minQty":50,"label":"50+ шт","price":1720}],"tag":"Коробка 12 шт","views":"153","isHit":false,"isNew":false,"sourcePostId":7931,"sourceUrl":"https://t.me/WBOZON_Opt/7931","updatedAt":"2026-09-21T07:03:04+00:00"},{"id":"tg-7930","sku":"WBZ-7930","title":"Камера видеонаблюдения премиум (4G)","subtitle":"Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустры","category":"electronics","categoryLabel":"Электроника","price":2600,"suggestedRetailPrice":6400,"marketplaceCommissionPct":20,"logisticsCost":220,"boxQty":12,"moq":1,"stock":120,"sizes":["1 шт","Коробка (12 шт)"],"images":["./images/post_7930_1.jpg"],"description":"🔆 Камера видеонаблюдения американской качество (4G) — доставка по всей России\n⚠️Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустрый приложение, полностью на русском, подключение займёт меньше 1 минут).\n✅️Тех. ХАРАКТЕРИСТИКИ:\n🔶️ 4 МП\n🔶️ Солнечная панель мощностью 7 Вт\n🔶️ Встроенный аккумулятор ёмкостью 7200 мА·ч\n🔶️ Водонепроницаемость IP66\n🔶️ H.265 + поддержка карты памяти до 256 ГБ\n🔶️ Голосовая сигнализация\n🔶️ Двусторонняя аудиосвязь\n🔶️ Обнаружение человека\n🔶️ Бесплатное приложение, быстрое подключение и простая установка\n🔶️ Push-уведомления\n🔶️ Возможность предоставить доступ нескольким пользователям\n🔶️ Полноцветное ночное видение\n🔶️ Просмотр видео в режиме реального времени\n🔶️ Локальная или облачная запись и воспроизведение видео\n📦 В коробке: 12шт.\n💰 Цена: 2600₽\n💳 Есть розница\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#7930"},{"label":"Категория","value":"Электроника"},{"label":"Фасовка","value":"12 шт в коробке"},{"label":"Просмотры","value":"157"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":2600},{"minQty":5,"label":"5–19 шт","price":2440},{"minQty":20,"label":"20–49 шт","price":2310},{"minQty":50,"label":"50+ шт","price":2180}],"tag":"Коробка 12 шт","views":"157","isHit":false,"isNew":false,"sourcePostId":7930,"sourceUrl":"https://t.me/WBOZON_Opt/7930","updatedAt":"2026-09-21T07:03:04+00:00"},{"id":"tg-7929","sku":"WBZ-7929","title":"Камера видеонаблюдения премиум (5G/Wi-Fi)","subtitle":"Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустры","category":"electronics","categoryLabel":"Электроника","price":2650,"suggestedRetailPrice":6500,"marketplaceCommissionPct":20,"logisticsCost":220,"boxQty":12,"moq":1,"stock":120,"sizes":["1 шт","Коробка (12 шт)"],"images":["./images/post_7929_1.jpg"],"description":"🔆 Камера видеонаблюдения американской качество (5G/Wi-Fi) — доставка по всей России\n⚠️Приложение: Vseeworld (Новый приложение, Лучшие приложение чем ICSEE, V380, Yousee, шустрый приложение, полностью на русском, подключение займёт меньше 1 минут).\n✅️Тех. ХАРАКТЕРИСТИКИ:\n🔶️15 МП (5+5+5 МП)\n🔶️3 объектива\n🔶️Водонепроницаемость IP66\n🔶️H.265 + поддержка карты памяти до 256 ГБ\n🔶️Голосовая сигнализация\n🔶️Двусторонняя аудиосвязь\n🔶️Обнаружение человека\n🔶️Бесплатное приложение, быстрое подключение и простая установка\n🔶️Push-уведомления\n🔶️Возможность предоставить доступ нескольким пользователям\n🔶️Полноцветное ночное видение\n🔶️Просмотр видео в режиме реального времени\n🔶️Локальная или облачная запись и воспроизведение видео.\n📦 В коробке: 12шт.\n💰 Цена: 2650₽\n💳 Есть розница\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#7929"},{"label":"Категория","value":"Электроника"},{"label":"Фасовка","value":"12 шт в коробке"},{"label":"Просмотры","value":"168"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":2650},{"minQty":5,"label":"5–19 шт","price":2490},{"minQty":20,"label":"20–49 шт","price":2360},{"minQty":50,"label":"50+ шт","price":2230}],"tag":"Коробка 12 шт","views":"168","isHit":false,"isNew":false,"sourcePostId":7929,"sourceUrl":"https://t.me/WBOZON_Opt/7929","updatedAt":"2026-09-21T07:03:03+00:00"},{"id":"tg-7928","sku":"WBZ-7928","title":"Wi-Fi роутер","subtitle":"Доставка: по всей России.","category":"electronics","categoryLabel":"Электроника","price":1600,"suggestedRetailPrice":3900,"marketplaceCommissionPct":20,"logisticsCost":220,"boxQty":20,"moq":1,"stock":200,"sizes":["1 шт","Коробка (20 шт)"],"images":["./images/post_7928_1.jpg"],"description":"🔆 Wi-Fi роутер оптом — доставка по всей России\n📦 В коробке: 20шт.\n💰 Цена: 1600₽\n🚚 Доставка: по всей России.\n💌 По любым вопросам звоните или пишите нам в мессенджерах. Мы работаем во всех популярных мессенджерах.\n❗️Пишите!\n❗️❗️Звоните!!\n❗️❗️❗️Приходите!!!","specs":[{"label":"Пост в канале","value":"#7928"},{"label":"Категория","value":"Электроника"},{"label":"Фасовка","value":"20 шт в коробке"},{"label":"Просмотры","value":"210"},{"label":"Склад","value":"ТК Южные Ворота, 20-02"}],"tiers":[{"minQty":1,"label":"1–4 шт","price":1600},{"minQty":5,"label":"5–19 шт","price":1500},{"minQty":20,"label":"20–49 шт","price":1420},{"minQty":50,"label":"50+ шт","price":1340}],"tag":"Коробка 20 шт","views":"210","isHit":false,"isNew":false,"sourcePostId":7928,"sourceUrl":"https://t.me/WBOZON_Opt/7928","updatedAt":"2026-09-21T07:03:03+00:00"}]}</script>
+  <script>
+    (function () {
+      const DATA = JSON.parse(document.getElementById('CATALOG_DATA').textContent);
+      const CHANNEL = DATA.channel;
+      const PRODUCTS = DATA.products;
+      const CATS = [
+        { id: 'all', label: 'Все' },
+        { id: 'electronics', label: 'Электроника' },
+        { id: 'climate', label: 'Климат и дом' },
+        { id: 'kitchen', label: 'Кухня' },
+        { id: 'health', label: 'Массаж и спорт' },
+        { id: 'tools', label: 'Инструмент' }
+      ];
+      const DELIVERIES = [
+        { id: 'pickup', title: 'Самовывоз', desc: 'Южные Ворота 20-02', cost: 0, freeFrom: 0 },
+        { id: 'cdek', title: 'СДЭК', desc: '1–4 дня до ПВЗ', cost: 490, freeFrom: 30000 },
+        { id: 'pochta', title: 'Почта РФ', desc: '1 класс, вся РФ', cost: 420, freeFrom: 30000 },
+        { id: 'cargo', title: 'Карго / ФФ', desc: 'До фулфилмента', cost: 690, freeFrom: 40000 }
+      ];
+
+      // Auto theme sync (zero buttons)
+      const tg = window.Telegram && window.Telegram.WebApp;
+      function applyTheme() {
+        const dark = tg && tg.colorScheme ? tg.colorScheme === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', Boolean(dark));
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        try {
+          const bg = dark ? '#0B0F0D' : '#F6F4EF';
+          tg && tg.setHeaderColor && tg.setHeaderColor(bg);
+          tg && tg.setBackgroundColor && tg.setBackgroundColor(bg);
+        } catch(e) {}
+      }
+      try { tg && tg.ready && tg.ready(); tg && tg.expand && tg.expand(); } catch(e){}
+      applyTheme();
+      tg && tg.onEvent && tg.onEvent('themeChanged', applyTheme);
+      window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+      function load(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch(e) { return fb; } }
+      function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+      function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+      function rub(n) { return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
+      function unitPrice(tiers, qty) { let p = tiers[0]?.price || 0; for (const t of tiers) if (qty >= t.minQty) p = t.price; return p; }
+      function calcMargin(cost, retail, comm, log, qty) {
+        const net = retail - retail * comm / 100 - retail * 0.06 - log - cost;
+        return { netPerUnit: net, totalBuy: cost * qty, totalProfit: net * qty, roi: cost > 0 ? (net / cost) * 100 : 0 };
+      }
+
+      const state = {
+        tab: 'catalog',
+        cat: 'all',
+        q: '',
+        sort: 'newest',
+        favs: new Set(load('wbz_gh_favs', [])),
+        cmp: new Set(),
+        seenStories: new Set(),
+        cart: load('wbz_gh_cart', []),
+        orders: load('wbz_gh_orders', []),
+        delivery: 'pickup',
+        receipt: null
+      };
+
+      const $app = document.getElementById('app');
+      const $modal = document.getElementById('modalRoot');
+      const $toast = document.getElementById('toast');
+      let toastT;
+      function toast(msg) {
+        $toast.textContent = msg;
+        $toast.classList.add('show');
+        clearTimeout(toastT);
+        toastT = setTimeout(() => $toast.classList.remove('show'), 1900);
+      }
+      function openTg(url) {
+        if (tg && tg.openTelegramLink && url.startsWith('https://t.me/')) {
+          try { tg.openTelegramLink(url); return; } catch(e){}
+        }
+        window.open(url, '_blank', 'noopener');
+      }
+
+      function updateNav() {
+        const cartCount = state.cart.reduce((a, i) => a + i.qty, 0);
+        document.getElementById('deskCartBtn').textContent = 'Корзина (' + cartCount + ')';
+        document.querySelectorAll('#deskNav button').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
+        document.querySelectorAll('#bottomNav button').forEach(b => {
+          const t = b.dataset.tab;
+          b.classList.toggle('active', t === state.tab);
+          const count = t === 'cart' ? cartCount : t === 'favorites' ? state.favs.size : t === 'orders' ? state.orders.length : 0;
+          const old = b.querySelector('.badge');
+          if (old) old.remove();
+          if (count > 0) {
+            const sp = document.createElement('span');
+            sp.className = 'badge tabular';
+            sp.textContent = count > 99 ? '99' : count;
+            b.appendChild(sp);
+          }
+        });
+        const fab = document.getElementById('compareFab');
+        fab.classList.toggle('hidden', state.cmp.size === 0 || state.tab !== 'catalog');
+        fab.textContent = 'Сравнить (' + state.cmp.size + ')';
+      }
+
+      function cardHtml(p, idx) {
+        const m = calcMargin(p.price, p.suggestedRetailPrice, p.marketplaceCommissionPct, p.logisticsCost, 1);
+        const minTier = p.tiers[p.tiers.length - 1]?.price || p.price;
+        return `
+          <article class="card" data-open="${esc(p.id)}" style="animation-delay:${Math.min(idx*30,220)}ms">
+            <div class="card-img">
+              <img src="${esc(p.images[0])}" alt="${esc(p.title)}" loading="${idx<4?'eager':'lazy'}" decoding="async" />
+              <div class="card-actions">
+                <button class="icon-btn ${state.favs.has(p.id)?'fav-on':''}" data-fav="${esc(p.id)}" aria-label="Избранное" type="button">${state.favs.has(p.id)?'♥':'♡'}</button>
+                <button class="icon-btn ${state.cmp.has(p.id)?'on':''}" data-cmp="${esc(p.id)}" aria-label="Сравнить" type="button">⇄</button>
+              </div>
+              <div class="card-tags">
+                ${p.images.length > 1 ? '<span class="chip-dark tabular">'+p.images.length+' фото</span>' : '<span></span>'}
+                ${p.boxQty ? '<span class="chip-light tabular">'+p.boxQty+' шт/кор</span>' : ''}
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>${esc(p.categoryLabel)}</span>·<span class="mono">#${p.sourcePostId}</span></div>
+              <h3 class="card-title">${esc(p.title)}</h3>
+              <div class="card-margin tabular">Маржа WB/Ozon ~${rub(Math.max(0, m.netPerUnit))}</div>
+              <div class="card-foot">
+                <div>
+                  <div class="price tabular">${rub(p.price)}</div>
+                  <div class="price-sub tabular">от ${rub(minTier)} оптом</div>
+                </div>
+                <button class="add-btn" data-add="${esc(p.id)}" aria-label="Добавить" type="button">+</button>
+              </div>
+            </div>
+          </article>`;
+      }
+
+      function render() {
+        updateNav();
+        if (state.tab === 'catalog') {
+          const hero = PRODUCTS.find(p => p.images.length >= 3) || PRODUCTS[0];
+          const stories = PRODUCTS.slice(0, 6);
+          const q = state.q.trim().toLowerCase();
+          let list = PRODUCTS.filter(p => {
+            if (state.cat !== 'all' && p.category !== state.cat) return false;
+            if (!q) return true;
+            return (p.title + ' ' + p.subtitle + ' ' + p.description + ' ' + p.sku).toLowerCase().includes(q);
+          });
+          if (state.sort === 'price_asc') list.sort((a,b) => a.price - b.price);
+          else if (state.sort === 'price_desc') list.sort((a,b) => b.price - a.price);
+          else list.sort((a,b) => b.sourcePostId - a.sourcePostId);
+
+          const sortLabel = state.sort === 'newest' ? 'Свежие' : state.sort === 'price_asc' ? 'Дешевле' : 'Дороже';
+          $app.innerHTML = `
+            <div class="stories">
+              ${stories.map(s => `
+                <button class="story-item" data-story="${esc(s.id)}" type="button">
+                  <div class="story-ring ${state.seenStories.has(s.id)?'seen':''}">
+                    <img src="${esc(s.images[0])}" alt="${esc(s.title)}" />
+                  </div>
+                  <span>${esc(s.title)}</span>
+                </button>`).join('')}
+            </div>
+
+            ${hero ? `
+              <section class="hero" data-open="${esc(hero.id)}">
+                <img src="${esc(hero.images[0])}" alt="${esc(hero.title)}" />
+                <div class="hero-scrim">
+                  <div class="hero-eyebrow">Свежее в @${esc(CHANNEL.username)} · ${esc(CHANNEL.subscribers)} · ${hero.images.length} фото</div>
+                  <h1>${esc(hero.title)}</h1>
+                  <p>${esc(hero.subtitle)} · ${rub(hero.price)}</p>
+                  <div class="hero-cta">Открыть все фото</div>
+                </div>
+              </section>` : ''}
+
+            <div class="toolbar">
+              <div class="search-wrap">
+                <span class="search-icon">⌕</span>
+                <input id="searchInput" type="search" value="${esc(state.q)}" placeholder="Поиск по товарам @WBOZON_Opt" />
+              </div>
+              <button class="sort-btn" id="sortBtn" type="button">⇅ ${sortLabel}</button>
+            </div>
+
+            <div class="cats">
+              ${CATS.map(c => `<button class="cat-btn ${state.cat===c.id?'active':''}" data-cat="${c.id}" type="button">${c.label}</button>`).join('')}
+            </div>
+
+            <div class="sec-head">
+              <h2>${CATS.find(c=>c.id===state.cat)?.label === 'Все' ? 'Лента товаров' : CATS.find(c=>c.id===state.cat)?.label}</h2>
+              <span class="tabular">${list.length} поз.</span>
+            </div>
+
+            ${list.length ? '<div class="grid">'+list.map((p,i)=>cardHtml(p,i)).join('')+'</div>' : '<div class="empty"><h2>Ничего не найдено</h2><p>Попробуйте изменить запрос или категорию.</p><button class="cta-lg" id="resetFilter" type="button">Показать все</button></div>'}
+
+            <footer>
+              <div>
+                <div class="font-display" style="font-size:24px;font-weight:700">${esc(CHANNEL.title)}</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:4px">${esc(CHANNEL.address)}</div>
+              </div>
+              <div class="mgrs">
+                ${CHANNEL.managers.map(m => `<a class="mgr-btn" href="https://t.me/${esc(m.username)}" target="_blank" rel="noopener">${esc(m.name)} · @${esc(m.username)}</a>`).join('')}
+              </div>
+            </footer>
+          `;
+          const si = document.getElementById('searchInput');
+          si && si.addEventListener('input', (e) => {
+            const pos = e.target.selectionStart;
+            state.q = e.target.value;
+            render();
+            const n = document.getElementById('searchInput');
+            if (n) { n.focus(); n.setSelectionRange(pos, pos); }
+          });
+          const sb = document.getElementById('sortBtn');
+          sb && sb.addEventListener('click', () => {
+            const ord = ['newest','price_asc','price_desc'];
+            state.sort = ord[(ord.indexOf(state.sort)+1)%ord.length];
+            render();
+          });
+          const rf = document.getElementById('resetFilter');
+          rf && rf.addEventListener('click', () => { state.q=''; state.cat='all'; render(); });
+        } else if (state.tab === 'favorites') {
+          const favList = PRODUCTS.filter(p => state.favs.has(p.id));
+          if (!favList.length) {
+            $app.innerHTML = '<div class="empty"><h2>Избранное пусто</h2><p>Сохраняйте понравившиеся товары с реальными ценами из канала.</p><button class="cta-lg" data-tab-go="catalog" type="button">Открыть каталог</button></div>';
+          } else {
+            $app.innerHTML = '<div class="sec-head"><h2>Избранное</h2><span class="tabular">'+favList.length+' поз.</span></div><div class="grid">'+favList.map((p,i)=>cardHtml(p,i)).join('')+'</div>';
+          }
+        } else if (state.tab === 'cart') {
+          if (state.receipt) {
+            const r = state.receipt;
+            const txt = 'Заказ ' + r.id + ' — WBOZON_Opt\n' + r.items.map(i => i.title + ' ['+i.size+'] × '+i.qty+' — '+rub(i.lineTotal)).join('\n') + '\nДоставка: '+r.deliveryLabel+'\nИтого: '+rub(r.total)+'\nКлиент: '+r.customer.name+', '+r.customer.phone+', '+r.customer.city;
+            $app.innerHTML = `
+              <div class="empty" style="max-width:520px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:28px 20px">
+                <div class="mono" style="font-size:12px;color:var(--gold)">${esc(r.id)}</div>
+                <h2>Заказ сформирован</h2>
+                <p>Скопируйте заявку или отправьте её менеджеру @${esc(CHANNEL.managers[0].username)} в Telegram.</p>
+                <div style="text-align:left;background:var(--bg);border-radius:14px;padding:14px;font-size:12px;margin-bottom:18px">
+                  ${r.items.map(i => '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>'+esc(i.title)+' · '+esc(i.size)+' × '+i.qty+'</span><strong class="tabular">'+rub(i.lineTotal)+'</strong></div>').join('')}
+                  <div style="border-top:1px solid var(--border);padding-top:8px;display:flex;justify-content:space-between;font-size:15px"><strong>Итого</strong><strong class="tabular">${rub(r.total)}</strong></div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                  <button class="btn-outline" id="copyRecBtn" style="height:46px;justify-content:center" type="button">Скопировать чек</button>
+                  <button class="btn-forest" id="sendRecBtn" style="height:46px;justify-content:center" type="button">В Telegram</button>
+                </div>
+                <button style="margin-top:14px;font-size:12px;color:var(--muted)" id="backCatBtn" type="button">Вернуться в каталог</button>
+              </div>`;
+            document.getElementById('copyRecBtn').onclick = () => { navigator.clipboard?.writeText(txt); toast('Чек скопирован'); };
+            document.getElementById('sendRecBtn').onclick = () => openTg('https://t.me/'+CHANNEL.managers[0].username+'?text='+encodeURIComponent(txt));
+            document.getElementById('backCatBtn').onclick = () => { state.receipt = null; state.tab = 'catalog'; render(); };
+            return;
+          }
+          if (!state.cart.length) {
+            $app.innerHTML = '<div class="empty"><h2>Корзина пуста</h2><p>Добавьте товары из каталога — оптовые скидки считаются автоматически.</p><button class="cta-lg" data-tab-go="catalog" type="button">Перейти в каталог</button></div>';
+            return;
+          }
+          const map = new Map(PRODUCTS.map(p => [p.id, p]));
+          const qtyByProd = {};
+          state.cart.forEach(i => { const p = map.get(i.productId); const m = /коробк/i.test(i.size) && p?.boxQty ? p.boxQty : 1; qtyByProd[i.productId] = (qtyByProd[i.productId]||0) + i.qty * m; });
+          let base = 0, discSub = 0, totalUnits = 0;
+          const lines = state.cart.map(i => {
+            const p = map.get(i.productId); if (!p) return null;
+            const m = /коробк/i.test(i.size) && p.boxQty ? p.boxQty : 1;
+            const units = i.qty * m;
+            const up = unitPrice(p.tiers, qtyByProd[p.id]);
+            const lt = up * units;
+            base += p.price * units; discSub += lt; totalUnits += units;
+            return { ...i, p, units, up, lt };
+          }).filter(Boolean);
+          const del = DELIVERIES.find(d => d.id === state.delivery) || DELIVERIES[0];
+          const delCost = del.freeFrom > 0 && discSub >= del.freeFrom ? 0 : del.cost;
+          const total = discSub + delCost;
+          const tgUser = tg?.initDataUnsafe?.user;
+          $app.innerHTML = `
+            <div class="cart-layout">
+              <div>
+                <div class="sec-head"><h2>Корзина</h2><span class="tabular">${totalUnits} шт</span></div>
+                ${lines.map(l => `
+                  <div class="cart-row">
+                    <img src="${esc(l.p.images[0])}" alt="${esc(l.p.title)}" />
+                    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+                      <div style="display:flex;justify-content:space-between;gap:8px">
+                        <div>
+                          <div style="font-size:14px;font-weight:600">${esc(l.p.title)}</div>
+                          <div style="font-size:12px;color:var(--muted)" class="tabular">${esc(l.size)} · ${l.units} шт · ${rub(l.up)}/ед</div>
+                        </div>
+                        <button data-rm="${esc(l.productId)}|${esc(l.size)}" style="color:var(--subtle);font-size:18px;padding:0 6px" type="button">×</button>
+                      </div>
+                      <div style="margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center">
+                        <div class="stepper">
+                          <button data-dq="-1|${esc(l.productId)}|${esc(l.size)}" type="button">−</button>
+                          <span class="tabular">${l.qty}</span>
+                          <button data-dq="1|${esc(l.productId)}|${esc(l.size)}" type="button">+</button>
+                        </div>
+                        <strong class="tabular">${rub(l.lt)}</strong>
+                      </div>
+                    </div>
+                  </div>`).join('')}
+              </div>
+              <form id="orderForm" class="box-card" style="padding:18px">
+                <div class="font-display" style="font-size:24px;font-weight:700">Оформление</div>
+                <div class="del-grid">
+                  ${DELIVERIES.map(d => `<button type="button" class="del-btn ${state.delivery===d.id?'active':''}" data-del="${d.id}"><div style="font-size:12px;font-weight:700">${d.title}</div><div style="font-size:11px;opacity:.75">${d.desc}</div></button>`).join('')}
+                </div>
+                <input class="field" name="name" required placeholder="Ваше имя" value="${esc(tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') : '')}" />
+                <input class="field" name="phone" required placeholder="Телефон (+7 999 000-00-00)" />
+                <input class="field" name="city" placeholder="Город" value="Москва" />
+                <input class="field" name="tg" placeholder="@telegram" value="${esc(tgUser?.username ? '@'+tgUser.username : '')}" />
+                <textarea class="field" name="comment" rows="2" placeholder="Комментарий к заказу"></textarea>
+                <div style="border-top:1px solid var(--border);padding-top:12px;font-size:13px;display:flex;flex-direction:column;gap:6px">
+                  <div style="display:flex;justify-content:space-between;color:var(--muted)"><span>Товары (${totalUnits} шт)</span><span class="tabular">${rub(base)}</span></div>
+                  ${base > discSub ? '<div style="display:flex;justify-content:space-between;color:var(--forest)"><span>Оптовая скидка</span><span class="tabular">−'+rub(base-discSub)+'</span></div>' : ''}
+                  <div style="display:flex;justify-content:space-between;color:var(--muted)"><span>Доставка</span><span class="tabular">${delCost===0?'Бесплатно':rub(delCost)}</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding-top:6px"><span>Итого</span><span class="tabular">${rub(total)}</span></div>
+                </div>
+                <button class="cta-lg" style="width:100%" type="submit">Подтвердить · ${rub(total)}</button>
+              </form>
+            </div>`;
+          document.getElementById('orderForm').onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const rec = {
+              id: 'WBZ-' + Math.floor(10000 + Math.random() * 89999),
+              createdAt: new Date().toISOString(),
+              items: lines.map(l => ({ productId: l.productId, title: l.p.title, size: l.size, qty: l.qty, unitPrice: l.up, lineTotal: l.lt })),
+              deliveryLabel: del.title,
+              deliveryCost: delCost,
+              total,
+              customer: { name: fd.get('name'), phone: fd.get('phone'), city: fd.get('city'), tg: fd.get('tg'), comment: fd.get('comment') }
+            };
+            state.orders.unshift(rec); save('wbz_gh_orders', state.orders);
+            state.cart = []; save('wbz_gh_cart', state.cart);
+            state.receipt = rec;
+            render();
+          };
+        } else if (state.tab === 'orders') {
+          if (!state.orders.length) {
+            $app.innerHTML = '<div class="empty"><h2>История заказов</h2><p>Здесь будут храниться ваши заказы с возможностью повторить закупку в один тап.</p><button class="cta-lg" data-tab-go="catalog" type="button">Выбрать товары</button></div>';
+          } else {
+            $app.innerHTML = '<div class="sec-head"><h2>Мои заказы</h2><span class="tabular">'+state.orders.length+' шт</span></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))">' +
+              state.orders.map((o, idx) => `
+                <div class="box-card">
+                  <div style="display:flex;justify-content:space-between">
+                    <div><div class="mono" style="font-size:12px;color:var(--gold);font-weight:600">${esc(o.id)}</div><div style="font-size:11px;color:var(--muted)">${esc(o.deliveryLabel)}</div></div>
+                    <strong class="tabular">${rub(o.total)}</strong>
+                  </div>
+                  <div style="font-size:12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:8px 0">
+                    ${o.items.map(i => '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>'+esc(i.title)+' · '+esc(i.size)+' × '+i.qty+'</span><span class="tabular">'+rub(i.lineTotal)+'</span></div>').join('')}
+                  </div>
+                  <button class="btn-forest" style="width:100%;justify-content:center;height:40px" data-reorder="${idx}" type="button">Повторить заказ</button>
+                </div>`).join('') + '</div>';
+          }
+        }
+      }
+
+      function addToCart(productId, size, qty) {
+        const idx = state.cart.findIndex(i => i.productId === productId && i.size === size);
+        if (idx >= 0) state.cart[idx].qty += qty;
+        else state.cart.push({ productId, size, qty });
+        save('wbz_gh_cart', state.cart);
+        updateNav();
+      }
+
+      function openProduct(p) {
+        let imgIdx = 0, mode = 'unit', qty = 1, retail = p.suggestedRetailPrice, comm = p.marketplaceCommissionPct;
+        document.body.classList.add('no-scroll');
+        function draw() {
+          const mult = mode === 'box' && p.boxQty ? p.boxQty : 1;
+          const totalUnits = qty * mult;
+          const up = unitPrice(p.tiers, totalUnits);
+          const total = up * totalUnits;
+          const m = calcMargin(up, retail, comm, p.logisticsCost, totalUnits);
+          const msg = encodeURIComponent('Здравствуйте! Хочу заказать:\n'+p.title+' — '+rub(up)+'/шт\nКол-во: '+totalUnits+' шт ('+rub(total)+')\nПост: '+p.sourceUrl);
+          $modal.innerHTML = `
+            <div class="overlay" id="pdpOverlay">
+              <div class="sheet" onclick="event.stopPropagation()">
+                <div class="sheet-head">
+                  <span style="font-size:12px;color:var(--muted)">${esc(p.categoryLabel)} · #${p.sourcePostId}${p.images.length>1?' · Фото '+(imgIdx+1)+'/'+p.images.length:''}</span>
+                  <button id="closeModal" style="font-size:22px;padding:0 8px" type="button">×</button>
+                </div>
+                <div class="sheet-body">
+                  <div class="pdp-grid">
+                    <div>
+                      <div class="gallery-main">
+                        <img src="${esc(p.images[imgIdx])}" alt="${esc(p.title)}" />
+                        ${p.images.length>1 ? '<button class="gal-arrow gal-l" id="gPrev" type="button">‹</button><button class="gal-arrow gal-r" id="gNext" type="button">›</button>' : ''}
+                      </div>
+                      ${p.images.length>1 ? '<div class="thumbs">'+p.images.map((im,i)=>'<img src="'+esc(im)+'" data-th="'+i+'" class="'+(i===imgIdx?'active':'')+'" />').join('')+'</div>' : ''}
+                    </div>
+                    <div class="pdp-info">
+                      <div>
+                        <h2>${esc(p.title)}</h2>
+                        <div style="font-size:13px;color:var(--muted);margin-top:6px">${esc(p.subtitle)}</div>
+                        <div style="display:flex;align-items:baseline;gap:12px;margin-top:12px">
+                          <span style="font-size:28px;font-weight:700" class="tabular">${rub(up)}</span>
+                          ${p.boxQty ? '<span style="font-size:12px;color:var(--forest);font-weight:600;margin-left:auto">'+p.boxQty+' шт в коробке</span>' : ''}
+                        </div>
+                      </div>
+                      <div class="tiers">
+                        ${p.tiers.map((t, i) => {
+                          const nxt = p.tiers[i+1];
+                          const act = totalUnits >= t.minQty && (!nxt || totalUnits < nxt.minQty);
+                          return '<button type="button" class="tier '+(act?'active':'')+'" data-tier="'+t.minQty+'"><div style="font-size:11px;opacity:.75">'+esc(t.label)+'</div><div style="font-size:13px;font-weight:700" class="tabular">'+rub(t.price)+'</div></button>';
+                        }).join('')}
+                      </div>
+                      <div class="box-card">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                          <strong style="font-size:12px">Объём заказа</strong>
+                          ${p.boxQty ? '<div class="seg"><button type="button" data-mode="unit" class="'+(mode==='unit'?'active':'')+'">Поштучно</button><button type="button" data-mode="box" class="'+(mode==='box'?'active':'')+'">Коробка ('+p.boxQty+')</button></div>' : ''}
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                          <span style="font-size:12px;color:var(--muted)">Итого: <strong class="tabular">${totalUnits} шт</strong></span>
+                          <div class="stepper">
+                            <button id="qMinus" type="button">−</button>
+                            <span class="tabular">${qty}</span>
+                            <button id="qPlus" type="button">+</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="box-card">
+                        <div style="display:flex;justify-content:space-between;font-size:13px">
+                          <strong>Калькулятор маржи WB / Ozon</strong>
+                          <span class="mono" style="color:var(--forest);font-weight:600">ROI ${Math.round(m.roi)}%</span>
+                        </div>
+                        <label style="font-size:12px;color:var(--muted)">
+                          <div style="display:flex;justify-content:space-between"><span>Розница на WB/Ozon</span><strong class="tabular">${rub(retail)}</strong></div>
+                          <input id="rRetail" type="range" min="${Math.max(400,Math.round(p.price*1.25))}" max="${Math.max(5000,Math.round(p.price*4.5))}" step="50" value="${retail}" />
+                        </label>
+                        <label style="font-size:12px;color:var(--muted)">
+                          <div style="display:flex;justify-content:space-between"><span>Комиссия площадки (+6% налог)</span><strong class="tabular">${comm}%</strong></div>
+                          <input id="rComm" type="range" min="10" max="35" value="${comm}" />
+                        </label>
+                        <div class="calc-grid">
+                          <div><div style="font-size:11px;color:var(--subtle)">Вложения</div><div class="tabular" style="font-size:13px;font-weight:700">${rub(m.totalBuy)}</div></div>
+                          <div><div style="font-size:11px;color:var(--subtle)">С единицы</div><div class="tabular" style="font-size:13px;font-weight:700;color:var(--forest)">${rub(m.netPerUnit)}</div></div>
+                          <div><div style="font-size:11px;color:var(--subtle)">Прибыль</div><div class="tabular" style="font-size:13px;font-weight:700;color:var(--gold)">${rub(m.totalProfit)}</div></div>
+                        </div>
+                      </div>
+                      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                        ${CHANNEL.managers.slice(0,2).map(mg => '<a class="btn-outline" style="justify-content:center;height:42px" href="https://t.me/'+esc(mg.username)+'?text='+msg+'" target="_blank" rel="noopener">'+esc(mg.name)+'</a>').join('')}
+                      </div>
+                      <p style="font-size:13px;line-height:1.55;white-space:pre-line;color:var(--muted)">${esc(p.description)}</p>
+                      <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--forest);font-weight:600;text-decoration:none">Открыть пост в @WBOZON_Opt ↗</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="sheet-foot">
+                  <div>
+                    <div style="font-size:11px;color:var(--muted)" class="tabular">${totalUnits} шт</div>
+                    <div style="font-size:19px;font-weight:700" class="tabular">${rub(total)}</div>
+                  </div>
+                  <button class="cta-lg" id="addMatrixBtn" type="button">В корзину</button>
+                </div>
+              </div>
+            </div>`;
+          const close = () => { $modal.innerHTML=''; document.body.classList.remove('no-scroll'); };
+          document.getElementById('pdpOverlay').onclick = close;
+          document.getElementById('closeModal').onclick = close;
+          document.getElementById('gPrev') && (document.getElementById('gPrev').onclick = () => { imgIdx=(imgIdx-1+p.images.length)%p.images.length; draw(); });
+          document.getElementById('gNext') && (document.getElementById('gNext').onclick = () => { imgIdx=(imgIdx+1)%p.images.length; draw(); });
+          $modal.querySelectorAll('[data-th]').forEach(el => el.onclick = () => { imgIdx=Number(el.dataset.th); draw(); });
+          $modal.querySelectorAll('[data-tier]').forEach(el => el.onclick = () => { mode='unit'; qty=Number(el.dataset.tier); draw(); });
+          $modal.querySelectorAll('[data-mode]').forEach(el => el.onclick = () => { mode=el.dataset.mode; qty=1; draw(); });
+          document.getElementById('qMinus').onclick = () => { qty=Math.max(1, qty-1); draw(); };
+          document.getElementById('qPlus').onclick = () => { qty=Math.min(200, qty+1); draw(); };
+          document.getElementById('rRetail').oninput = (e) => { retail=Number(e.target.value); draw(); };
+          document.getElementById('rComm').oninput = (e) => { comm=Number(e.target.value); draw(); };
+          document.getElementById('addMatrixBtn').onclick = () => {
+            addToCart(p.id, mode==='box'&&p.boxQty ? 'Коробка ('+p.boxQty+' шт)' : '1 шт', qty);
+            toast('Добавлено в корзину');
+            close();
+          };
+        }
+        draw();
+      }
+
+      function openCompare() {
+        const list = PRODUCTS.filter(p => state.cmp.has(p.id));
+        document.body.classList.add('no-scroll');
+        $modal.innerHTML = `
+          <div class="overlay" id="cmpOverlay">
+            <div class="sheet" onclick="event.stopPropagation()" style="max-width:760px">
+              <div class="sheet-head"><strong>Сравнение позиций</strong><button id="closeCmp" style="font-size:22px;padding:0 8px" type="button">×</button></div>
+              <div class="sheet-body" style="padding:16px;overflow-x:auto">
+                <table class="cmp">
+                  <tr><th>Модель</th>${list.map(p=>'<td><img src="'+esc(p.images[0])+'" style="width:120px;height:100px;object-fit:cover;border-radius:10px;margin-bottom:6px" /><div style="font-weight:700">'+esc(p.title)+'</div></td>').join('')}</tr>
+                  <tr><th>Цена опт</th>${list.map(p=>'<td class="tabular"><strong>'+rub(p.price)+'</strong></td>').join('')}</tr>
+                  <tr><th>От 50 шт</th>${list.map(p=>'<td class="tabular">'+rub(p.tiers[p.tiers.length-1]?.price||p.price)+'</td>').join('')}</tr>
+                  <tr><th>Фасовка</th>${list.map(p=>'<td>'+(p.boxQty?p.boxQty+' шт/кор':'Поштучно')+'</td>').join('')}</tr>
+                </table>
+              </div>
+            </div>
+          </div>`;
+        const close = () => { $modal.innerHTML=''; document.body.classList.remove('no-scroll'); };
+        document.getElementById('cmpOverlay').onclick = close;
+        document.getElementById('closeCmp').onclick = close;
+      }
+
+      // Global Event Delegation
+      document.body.addEventListener('click', (e) => {
+        const tabBtn = e.target.closest('[data-tab]');
+        if (tabBtn) { state.tab = tabBtn.dataset.tab; state.receipt = null; render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+        const goBtn = e.target.closest('[data-tab-go]');
+        if (goBtn) { state.tab = goBtn.dataset.tabGo; render(); return; }
+        const catBtn = e.target.closest('[data-cat]');
+        if (catBtn) { state.cat = catBtn.dataset.cat; render(); return; }
+        const favBtn = e.target.closest('[data-fav]');
+        if (favBtn) {
+          e.stopPropagation();
+          const id = favBtn.dataset.fav;
+          if (state.favs.has(id)) state.favs.delete(id); else { state.favs.add(id); toast('В избранном'); }
+          save('wbz_gh_favs', [...state.favs]);
+          render();
+          return;
+        }
+        const cmpBtn = e.target.closest('[data-cmp]');
+        if (cmpBtn) {
+          e.stopPropagation();
+          const id = cmpBtn.dataset.cmp;
+          if (state.cmp.has(id)) state.cmp.delete(id);
+          else if (state.cmp.size >= 3) toast('Максимум 3 модели');
+          else { state.cmp.add(id); toast('Добавлено к сравнению'); }
+          render();
+          return;
+        }
+        const addBtn = e.target.closest('[data-add]');
+        if (addBtn) {
+          e.stopPropagation();
+          const p = PRODUCTS.find(x => x.id === addBtn.dataset.add);
+          if (p) { addToCart(p.id, '1 шт', 1); toast('Добавлено: '+p.title); }
+          return;
+        }
+        const storyBtn = e.target.closest('[data-story]');
+        if (storyBtn) {
+          state.seenStories.add(storyBtn.dataset.story);
+          const p = PRODUCTS.find(x => x.id === storyBtn.dataset.story);
+          if (p) openProduct(p);
+          return;
+        }
+        const openEl = e.target.closest('[data-open]');
+        if (openEl) {
+          const p = PRODUCTS.find(x => x.id === openEl.dataset.open);
+          if (p) openProduct(p);
+          return;
+        }
+        const rmBtn = e.target.closest('[data-rm]');
+        if (rmBtn) {
+          const [pid, sz] = rmBtn.dataset.rm.split('|');
+          state.cart = state.cart.filter(i => !(i.productId === pid && i.size === sz));
+          save('wbz_gh_cart', state.cart);
+          render();
+          return;
+        }
+        const dqBtn = e.target.closest('[data-dq]');
+        if (dqBtn) {
+          const [d, pid, sz] = dqBtn.dataset.dq.split('|');
+          state.cart = state.cart.map(i => i.productId===pid && i.size===sz ? {...i, qty:i.qty+Number(d)} : i).filter(i => i.qty > 0);
+          save('wbz_gh_cart', state.cart);
+          render();
+          return;
+        }
+        const delBtn = e.target.closest('[data-del]');
+        if (delBtn) { state.delivery = delBtn.dataset.del; render(); return; }
+        const reBtn = e.target.closest('[data-reorder]');
+        if (reBtn) {
+          const ord = state.orders[Number(reBtn.dataset.reorder)];
+          if (ord) {
+            state.cart = ord.items.map(i => ({ productId: i.productId, size: i.size, qty: i.qty }));
+            save('wbz_gh_cart', state.cart);
+            state.tab = 'cart';
+            render();
+          }
+        }
+      });
+
+      document.getElementById('btnHome').onclick = () => { state.tab='catalog'; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+      document.getElementById('deskCartBtn').onclick = () => { state.tab='cart'; state.receipt=null; render(); };
+      document.getElementById('compareFab').onclick = openCompare;
+
+      // Splash dismiss
+      const $splash = document.getElementById('splash');
+      const hideSplash = () => { $splash.classList.add('hide'); setTimeout(() => $splash.remove(), 380); };
+      $splash.onclick = hideSplash;
+      setTimeout(hideSplash, 900);
+
+      render();
+    })();
+  </script>
+</body>
+</html>
